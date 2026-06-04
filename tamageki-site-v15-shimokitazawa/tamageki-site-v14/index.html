@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>多摩劇｜法政大学公認演劇サークル</title>
+
+  <!-- Google Fonts — 夜の下北沢 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- =========================
+       劇場入口ページ
+       ========================= -->
+  <section id="entrance" class="entrance-page">
+    <div class="entrance-content">
+      <p class="small-title">Hosei University Tama Theater Circle</p>
+      <h1>多摩劇</h1>
+      <button id="enterButton" class="enter-button">劇場へ入る</button>
+    </div>
+  </section>
+
+  <!-- =========================
+       左右カーテン演出
+       ========================= -->
+  <div id="blackoutLayer" class="blackout-layer"></div>
+  <div id="theaterEffect" class="theater-effect">
+    <div class="curtain curtain-left"></div>
+    <div class="curtain curtain-right"></div>
+  </div>
+
+  <!-- =========================
+       サイト本体
+       ========================= -->
+  <div id="site" class="site hidden">
+
+    <!-- ヘッダー -->
+    <header class="site-header">
+      <div class="site-logo" data-page="home">多摩劇</div>
+
+      <button id="menuButton" class="menu-button">☰</button>
+
+      <nav id="globalNav" class="global-nav">
+        <button data-page="info">公演情報</button>
+        <button data-page="archive">公演アーカイブ</button>
+        <button data-page="blog">稽古場ブログ</button>
+        <button data-page="radio">多摩劇ラジオ</button>
+        <button data-page="qa">Q&amp;A</button>
+        <button data-page="join">入団案内</button>
+        <button data-page="contact">お問い合わせ</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ホーム -->
+      <section id="home" class="page active white-page">
+        <div class="hero">
+          <p class="small-title">Hosei University Tama Theater Circle</p>
+          <h2>ようこそ、多摩劇へ。</h2>
+          <p>
+            多摩劇は、法政大学多摩キャンパスを拠点に活動する演劇サークルだ。
+            役者、照明、音響、舞台美術、制作など、さまざまな立場からひとつの舞台をつくっている。
+          </p>
+        </div>
+
+        <div class="menu-grid">
+          <button data-page="info">公演情報</button>
+          <button data-page="archive">公演アーカイブ</button>
+          <button data-page="blog">稽古場ブログ</button>
+          <button data-page="radio">多摩劇ラジオ</button>
+          <button data-page="qa">Q&amp;A</button>
+          <button data-page="join">入団案内</button>
+          <button data-page="contact">お問い合わせ</button>
+        </div>
+      </section>
+
+      <!-- 公演情報 -->
+      <section id="info" class="page white-page">
+        <div class="page-inner">
+          <h2>公演情報</h2>
+          <p>
+            最新公演の情報を掲載するページだ。公演日程、会場、予約方法、注意事項などをここにまとめる。
+          </p>
+
+          <div class="info-card">
+            <p class="label">Next Stage</p>
+            <h3>次回公演タイトル未定</h3>
+            <p>日程：未定</p>
+            <p>会場：未定</p>
+            <p>詳細が決まり次第、こちらでお知らせする。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 公演アーカイブ -->
+      <section id="archive" class="page archive-page">
+        <div class="archive-inner">
+          <h2>公演アーカイブ</h2>
+          <p class="archive-lead">
+            多摩劇がこれまで上演してきた作品を記録する場所。
+            ポスター、写真、あらすじ、キャスト、スタッフ、映像を残し、次の世代へ受け継いでいく。
+          </p>
+          <div id="archiveGrid" class="archive-grid"></div>
+        </div>
+      </section>
+
+      <!-- 公演詳細 -->
+      <section id="performanceDetail" class="page white-page">
+        <div class="page-inner">
+          <button id="backToArchive" class="back-button">← 公演アーカイブへ戻る</button>
+
+          <h2 id="detailTitle">公演タイトル</h2>
+          <p id="detailYear" class="detail-year"></p>
+
+          <div class="detail-layout">
+            <div>
+              <h3>公演情報</h3>
+              <p><strong>公演日程：</strong><span id="detailDate"></span></p>
+              <p><strong>会場：</strong><span id="detailPlace"></span></p>
+
+              <h3>あらすじ</h3>
+              <p id="detailStory"></p>
+
+              <h3>キャスト</h3>
+              <ul id="detailCast"></ul>
+
+              <h3>スタッフ</h3>
+              <ul id="detailStaff"></ul>
+            </div>
+
+            <div>
+              <h3>公演映像</h3>
+              <div class="youtube-box">
+                <iframe
+                  id="detailYoutube"
+                  src=""
+                  title="YouTube video player"
+                  frameborder="0"
+                  allowfullscreen>
+                </iframe>
+              </div>
+            </div>
+          </div>
+
+          <h3>公演写真ギャラリー</h3>
+          <div id="detailGallery" class="gallery-grid"></div>
+
+          <h3>振り返りコメント</h3>
+          <p id="detailComment" class="comment-box"></p>
+        </div>
+      </section>
+
+      <!-- 稽古場ブログ -->
+      <section id="blog" class="page white-page">
+        <div class="page-inner">
+          <h2>稽古場ブログ</h2>
+          <p>
+            稽古の様子、役者の声、スタッフワークの裏側などを記録するページだ。
+            新入生にとっては、普段の雰囲気を知る入口にもなる。
+          </p>
+
+          <article class="blog-card">
+            <p class="label">Sample Blog</p>
+            <h3>稽古場の空気について</h3>
+            <p>
+              ここに日々の稽古記録を掲載できる。写真や短いコメントを添えると、活動の様子が伝わりやすくなる。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 多摩劇ラジオ -->
+      <section id="radio" class="page white-page">
+        <div class="page-inner">
+          <h2>多摩劇ラジオ</h2>
+          <p>
+            団員同士のトーク、作品紹介、公演後の振り返りなどを掲載するページだ。
+            音声配信サービスやYouTubeへのリンクを置くこともできる。
+          </p>
+        </div>
+      </section>
+
+      <!-- Q&A -->
+      <section id="qa" class="page white-page">
+        <div class="page-inner">
+          <h2>Q&amp;A</h2>
+
+          <div class="qa-item">
+            <h3>演劇未経験でも入れますか？</h3>
+            <p>もちろん入れる。大学から演劇を始めた団員も多数活躍中だ。</p>
+          </div>
+
+          <div class="qa-item">
+            <h3>役者以外でも参加できますか？</h3>
+            <p>
+              参加できる。照明、音響、舞台美術、制作、衣装、小道具など、舞台には多くの部署がある。
+            </p>
+          </div>
+
+          <div class="qa-item">
+            <h3>見学だけでも大丈夫ですか？</h3>
+            <p>大丈夫だ。まずは稽古場の雰囲気を見るところから始められる。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 入団案内 -->
+      <section id="join" class="page white-page">
+        <div class="page-inner">
+          <h2>入団案内</h2>
+
+          <div class="join-message">
+            大学から演劇を始めた団員も多数活躍中
+          </div>
+
+          <p>
+            多摩劇では、演劇経験の有無に関係なく、新しい仲間を歓迎している。
+            役者として舞台に立つ人も、スタッフとして舞台を支える人も、それぞれの形で作品づくりに関わることができる。
+          </p>
+
+          <div class="join-grid">
+            <div class="join-card">
+              <h3>活動日時</h3>
+              <p>週数回、授業後を中心に活動。公演前は稽古日が増える場合がある。</p>
+            </div>
+
+            <div class="join-card">
+              <h3>活動場所</h3>
+              <p>法政大学多摩キャンパス内の教室・稽古場所など。</p>
+            </div>
+
+            <div class="join-card">
+              <h3>見学方法</h3>
+              <p>SNSまたはお問い合わせフォームから連絡。見学希望日を相談できる。</p>
+            </div>
+
+            <div class="join-card">
+              <h3>役者以外の部署</h3>
+              <p>照明、音響、舞台美術、制作、衣装、小道具、宣伝美術などがある。</p>
+            </div>
+          </div>
+
+          <h3>よくある質問</h3>
+          <p>
+            「未経験だけど大丈夫？」「忙しくても参加できる？」「スタッフだけでもいい？」など、
+            不安なことがあれば気軽に相談してほしい。
+          </p>
+        </div>
+      </section>
+
+      <!-- お問い合わせ -->
+      <section id="contact" class="page white-page">
+        <div class="page-inner">
+          <h2>お問い合わせ</h2>
+          <p>
+            見学希望、公演に関する質問、取材・合同企画の相談などはこちらから。
+          </p>
+
+          <div class="contact-box">
+            <p><strong>X / Instagram：</strong>@tam_ageki_sample</p>
+            <p><strong>Mail：</strong>example@example.com</p>
+            <p>
+              ※ 実際に公開するときは、サークル公式の連絡先に変更する。
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 多摩劇 — Tama Geki</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
